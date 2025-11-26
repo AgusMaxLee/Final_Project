@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimization - Step 8</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-8">
+  <div class="container">
+    <div class="header">
+      <div class="logo">T&C</div>
+      <h1>System Optimization</h1>
+      <p class="tagline">Step 8 of 10</p>
+    </div>
+
+    <div class="content-box">
+      <h2>We're adjusting things for you, <span id="userNameDisplay"></span></h2>
+      <p class="opt2-text">Please wait while we update your experience based on everything we've learned about you, <span id="userAgeDisplay"></span> year old from <span id="userLocationDisplay"></span>.</p>
+
+      <div class="status-box">
+        <p id="statusLine">Collecting recent actions…</p>
+        <div class="load-bar">
+          <div class="load-fill" id="loadFill"></div>
+        </div>
+      </div>
+
+      <p class="opt2-note">Do not close this window. Changes to your behavior model are being applied in real time.</p>
+
+      <button id="continueBtn" class="btn disabled" disabled>Optimization in progress...</button>
+    </div>
+  </div>
+
+  <script>
+    // Display user's information
+    const userName = sessionStorage.getItem('userName');
+    const userAge = sessionStorage.getItem('userAge');
+    const userLocation = sessionStorage.getItem('userLocation');
+    
+    if (userName) {
+      document.getElementById('userNameDisplay').textContent = userName;
+    }
+    if (userAge) {
+      document.getElementById('userAgeDisplay').textContent = userAge;
+    }
+    if (userLocation) {
+      document.getElementById('userLocationDisplay').textContent = userLocation;
+    }
+
+    const statusLine = document.getElementById("statusLine");
+    const loadFill = document.getElementById("loadFill");
+    const continueBtn = document.getElementById("continueBtn");
+
+    const messages = [
+      "Collecting recent actions…",
+      "Analyzing decision patterns…",
+      "Reordering what you will see first…",
+      "Calculating optimal engagement triggers…",
+      "Increasing your return probability…",
+      "Adjusting notification timing…",
+      "Mapping emotional response patterns…",
+      "Boosting content that keeps you scrolling…",
+      "Integrating with partner prediction models…",
+      "Finalizing your behavior pattern…"
+    ];
+
+    let index = 0;
+    let width = 0;
+
+    const interval = setInterval(() => {
+      if (index < messages.length) {
+        statusLine.textContent = messages[index];
+        index++;
+      }
+
+      if (width < 100) {
+        width += 5;
+        loadFill.style.width = width + "%";
+      }
+
+      if (width >= 100) {
+        clearInterval(interval);
+        statusLine.textContent = "Optimization complete.";
+        continueBtn.disabled = false;
+        continueBtn.classList.remove("disabled");
+        continueBtn.textContent = "Continue";
+        continueBtn.onclick = () => window.location.href = "page9.html";
+      }
+    }, 600);
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

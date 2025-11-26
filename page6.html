@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Profile - Step 6</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-6">
+  <div class="container">
+    <div class="header">
+      <div class="logo">T&C</div>
+      <h1>Your Personalized Profile</h1>
+      <p class="tagline">Step 6 of 10</p>
+    </div>
+
+    <div class="content-box">
+      <h2>Here's what we've learned about you so far</h2>
+      <p class="profile-intro">Based on your answers, behavior, and device signals, we've generated an initial profile.</p>
+
+      <div class="data-grid">
+        <div class="data-card">
+          <h3>Attention Span</h3>
+          <div class="bar">
+            <div class="bar-fill bar-70"></div>
+          </div>
+          <p class="data-text">You tend to stay engaged when guided step-by-step.</p>
+        </div>
+
+        <div class="data-card">
+          <h3>Ad Sensitivity</h3>
+          <div class="bar">
+            <div class="bar-fill bar-85"></div>
+          </div>
+          <p class="data-text">Highly responsive to subtle suggestions and emotional language.</p>
+        </div>
+
+        <div class="data-card">
+          <h3>Trust Level</h3>
+          <div class="bar">
+            <div class="bar-fill bar-90"></div>
+          </div>
+          <p class="data-text">You accept permissions and terms with minimal resistance.</p>
+        </div>
+
+        <div class="data-card">
+          <h3>Predictability Score</h3>
+          <div class="bar">
+            <div class="bar-fill bar-95"></div>
+          </div>
+          <p class="data-text">Your future clicks are extremely easy to estimate.</p>
+        </div>
+      </div>
+
+      <div class="surplus-section" id="surplusSection" style="display: none;">
+        <h3>Behavioral Surplus Extracted</h3>
+        <div class="surplus-grid">
+          <div class="surplus-item">
+            <span class="surplus-label">Mouse Movements:</span>
+            <span class="surplus-value" id="mouseMovements">0</span>
+          </div>
+          <div class="surplus-item">
+            <span class="surplus-label">Clicks Tracked:</span>
+            <span class="surplus-value" id="clickCount">0</span>
+          </div>
+          <div class="surplus-item">
+            <span class="surplus-label">Time on Pages:</span>
+            <span class="surplus-value" id="totalTime">0s</span>
+          </div>
+          <div class="surplus-item">
+            <span class="surplus-label">Hesitations Detected:</span>
+            <span class="surplus-value" id="hesitations">0</span>
+          </div>
+          <div class="surplus-item">
+            <span class="surplus-label">Scroll Depth:</span>
+            <span class="surplus-value" id="scrollDepth">0px</span>
+          </div>
+          <div class="surplus-item">
+            <span class="surplus-label">Pages Visited:</span>
+            <span class="surplus-value" id="pagesVisited">1</span>
+          </div>
+        </div>
+        <p class="surplus-note">This is your behavioral surplus, raw material extracted from your experience, now being processed into prediction products.</p>
+      </div>
+
+      <p class="profile-note">This profile will be refined as you continue.<br>More data always means better control. For us, not you.</p>
+
+      <button class="btn" onclick="window.location.href='page7.html'">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const behaviorData = JSON.parse(sessionStorage.getItem('behaviorData') || '[]');
+      const surplusSection = document.getElementById('surplusSection');
+      
+      if (behaviorData.length > 0) {
+        let totalMouseMovements = 0;
+        let totalClicks = 0;
+        let totalTime = 0;
+        let totalHesitations = 0;
+        let maxScroll = 0;
+        
+        behaviorData.forEach(data => {
+          totalMouseMovements += data.mouseMovements || 0;
+          totalClicks += data.clickCount || 0;
+          totalTime += data.timeOnPage || 0;
+          totalHesitations += data.hesitations || 0;
+          maxScroll = Math.max(maxScroll, data.scrollDepth || 0);
+        });
+        
+        document.getElementById('mouseMovements').textContent = totalMouseMovements;
+        document.getElementById('clickCount').textContent = totalClicks;
+        document.getElementById('totalTime').textContent = totalTime + 's';
+        document.getElementById('hesitations').textContent = totalHesitations;
+        document.getElementById('scrollDepth').textContent = maxScroll + 'px';
+        document.getElementById('pagesVisited').textContent = behaviorData.length;
+        
+        setTimeout(() => {
+          surplusSection.style.display = 'block';
+          surplusSection.style.animation = 'fadeIn 0.5s ease-in';
+        }, 1500);
+      }
+    });
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

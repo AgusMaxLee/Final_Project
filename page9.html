@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revelation - Step 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-9">
+  <div class="container">
+    <div class="content-box revelation-box">
+      <h1 class="reveal-title">You Agreed to This, <span id="userNameDisplay"></span>.</h1>
+
+      <p class="reveal-text">
+        Every click. Every pause. Every "I agree."<br><br>
+        You've trained the system, <span id="userNameDisplay2"></span>. You've shown it how you think, what you choose, what you avoid, and how easily you can be guided.
+      </p>
+
+      <p class="reveal-text">This isn't malfunction.<br>This is the design.</p>
+
+      <button class="btn reveal-btn" onclick="window.location.href='page10.html'">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // Display user's name
+    const userName = sessionStorage.getItem('userName');
+    if (userName) {
+      document.getElementById('userNameDisplay').textContent = userName;
+      document.getElementById('userNameDisplay2').textContent = userName;
+    }
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

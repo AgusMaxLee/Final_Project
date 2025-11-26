@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Step 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-4">
+  <div class="container">
+    <div class="header">
+      <div class="logo">T&C</div>
+      <h1>Terms of Service</h1>
+      <p class="tagline">Step 4 of 10</p>
+    </div>
+
+    <div class="content-box">
+      <h2>Please Read Carefully*</h2>
+      <p>*You won't, but that's okay.</p>
+
+      <div class="tos-box" id="tosBox">
+        <p>This is a legally binding agreement between you and T&C. By continuing, you consent to the collection, storage, analysis, and possible redistribution of your personal data, including but not limited to your name, age, location, emotional responses, typing patterns, browsing habits, facial expressions, microphone input, and any other information we can reasonably or unreasonably extract from your device.</p>
+
+        <p>Your data may be shared with third-party partners, fourth-party unknowns, corporate entities, predictive systems, and any experimental technologies currently under development. You waive all rights to privacy, oversight, and complaint.</p>
+
+        <p>By clicking "Agree," you confirm that you have fully read, understood, and accepted these terms—even though statistically, you've only scanned 3–5% of this text. This does not invalidate the contract. But thank you for pretending.</p>
+
+        <p>Additional hidden clause: You also consent to allow us to use your behavior within this simulation to improve future behavioral prediction models. (This is real.)</p>
+
+        <p>Section 47.3: By continuing, you agree that all behavioral data extracted from your use of this platform becomes our exclusive property. This includes but is not limited to: mouse movements, click patterns, time spent on elements, scroll behavior, hesitation patterns, emotional responses, and any other measurable aspect of your interaction.</p>
+
+        <p>Section 47.4: You acknowledge that this data will be used to create prediction products that may be sold to third parties, used to influence your future behavior, or employed in ways you cannot currently imagine. You waive all rights to know how your data is being used, now or in the future.</p>
+
+        <p>Section 47.5: There is no opt-out. Once you have provided behavioral data, it cannot be deleted, as it has already been incorporated into our prediction models. Your future actions are now part of our commercial product.</p>
+
+        <p>Section 47.6: You agree that we may modify your experience in real-time based on your behavioral profile, without notification or consent for each modification. This includes but is not limited to: reordering content, timing notifications, adjusting interface elements, and presenting information in ways designed to maximize engagement and extract additional behavioral surplus.</p>
+
+        <p>Section 47.7: You understand that the goal of this platform is not to serve you, but to extract value from your experience. You are not the customer. You are the product. Your experience is the raw material. Your behavior is the commodity.</p>
+      </div>
+
+      <button id="agreeBtn" class="btn disabled" disabled>Agree & Continue</button>
+      <p class="note">Scroll to the bottom to enable the button.</p>
+    </div>
+  </div>
+
+  <script>
+    const tosBox = document.getElementById("tosBox");
+    const agreeBtn = document.getElementById("agreeBtn");
+
+    tosBox.addEventListener("scroll", function () {
+      if (tosBox.scrollTop + tosBox.clientHeight >= tosBox.scrollHeight - 10) {
+        agreeBtn.disabled = false;
+        agreeBtn.classList.remove("disabled");
+        agreeBtn.onclick = () => window.location.href = "page5.html";
+      }
+    });
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

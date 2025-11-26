@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>No Exit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-10">
+  <div class="container">
+    <div class="content-box final-box">
+      <h1 class="final-title">Thank you for your cooperation, <span id="userNameDisplay"></span>.</h1>
+
+      <p class="final-text">
+        Your data has been successfully integrated into our system, <span id="userNameDisplay2"></span>.<br><br>
+        You may now close this window.<br>
+        (This action will not affect the ongoing processing of your behavior, <span id="userAgeDisplay"></span> year old from <span id="userLocationDisplay"></span>.)
+      </p>
+
+      <div class="system-status">
+        <strong>System Status:</strong> Behavioral prediction models active. Your profile, <span id="userNameDisplay3"></span>, is being used to optimize engagement across 47 partner platforms.<br><br>
+        <span class="status-code">[EXTRACTION_COMPLETE] [PREDICTION_ACTIVE] [NO_EXIT]</span>
+      </div>
+
+      <button class="btn final-btn" id="loopBtn">Agree</button>
+
+      <p class="loop-note">Clicking "Agree" helps us improve your experience.</p>
+    </div>
+  </div>
+
+  <script>
+    // Display user's information
+    const userName = sessionStorage.getItem('userName');
+    const userAge = sessionStorage.getItem('userAge');
+    const userLocation = sessionStorage.getItem('userLocation');
+    
+    if (userName) {
+      document.getElementById('userNameDisplay').textContent = userName;
+      document.getElementById('userNameDisplay2').textContent = userName;
+      document.getElementById('userNameDisplay3').textContent = userName;
+    }
+    if (userAge) {
+      document.getElementById('userAgeDisplay').textContent = userAge;
+    }
+    if (userLocation) {
+      document.getElementById('userLocationDisplay').textContent = userLocation;
+    }
+
+    const loopBtn = document.getElementById("loopBtn");
+    loopBtn.addEventListener("click", () => {
+      window.location.href = "page10.html";
+    });
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

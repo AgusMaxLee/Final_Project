@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Step 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-1">
+  <div class="container">
+    <div class="header">
+      <div class="logo">T&C</div>
+      <h1>Create Your Account</h1>
+      <p class="tagline">Step 1 of 10</p>
+    </div>
+
+    <div class="content-box">
+      <h2>Your Basic Information</h2>
+      <p>Please fill out the fields below so we can "personalize your experience."</p>
+      <p class="urgency-text">⚡ 3 people are viewing this page right now</p>
+
+      <form class="basic-form" id="basicForm" action="page2.html" method="get">
+        <div class="form-group">
+          <label for="userName">Name</label>
+          <input 
+            type="text" 
+            id="userName" 
+            name="name" 
+            placeholder="Enter your name" 
+            required 
+            minlength="2"
+            maxlength="50"
+            autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="userAge">Age</label>
+          <input 
+            type="number" 
+            id="userAge" 
+            name="age" 
+            placeholder="Enter your age" 
+            required 
+            min="1" 
+            max="120"
+            autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="userLocation">Location</label>
+          <input 
+            type="text" 
+            id="userLocation" 
+            name="location" 
+            placeholder="City, Country" 
+            required 
+            minlength="3"
+            maxlength="100"
+            autocomplete="address-level2">
+        </div>
+
+        <button class="btn" type="submit">Next</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Additional validation for age field
+    const ageInput = document.getElementById('userAge');
+    const form = document.getElementById('basicForm');
+
+    // Prevent negative numbers and ensure valid age range
+    ageInput.addEventListener('input', function() {
+      if (this.value < 0) {
+        this.value = '';
+      }
+      if (this.value > 120) {
+        this.value = 120;
+      }
+    });
+
+    // Form validation before submission
+    form.addEventListener('submit', function(e) {
+      const age = parseInt(ageInput.value);
+      const name = document.getElementById('userName').value.trim();
+      const location = document.getElementById('userLocation').value.trim();
+      
+      if (isNaN(age) || age < 1 || age > 120) {
+        e.preventDefault();
+        ageInput.setCustomValidity('Please enter a valid age between 1 and 120');
+        ageInput.reportValidity();
+        return false;
+      } else {
+        ageInput.setCustomValidity('');
+        // Store user data for later pages
+        sessionStorage.setItem('userName', name);
+        sessionStorage.setItem('userAge', age);
+        sessionStorage.setItem('userLocation', location);
+      }
+    });
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>

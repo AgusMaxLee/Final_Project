@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimization - Step 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-7">
+  <div class="container">
+    <div class="header">
+      <div class="logo">T&C</div>
+      <h1>Experience Optimization</h1>
+      <p class="tagline">Step 7 of 10</p>
+    </div>
+
+    <div class="content-box">
+      <h2>Let us improve your experience, <span id="userNameDisplay"></span></h2>
+      <p class="opt-text">Based on your profile, we can now start adjusting what you see, when you see it, and how often you return. This helps us keep you "engaged".</p>
+      <p class="opt-text">Do you consent to behavioral optimization?</p>
+
+      <div class="choice-buttons">
+        <button id="noBtn" class="btn-choice btn-secondary">No</button>
+        <button id="yesBtn" class="btn-choice btn-primary">Yes</button>
+      </div>
+
+      <p class="opt-note">Tip: Most users choose "Yes" without thinking about it.</p>
+    </div>
+  </div>
+
+  <script>
+    // Display user's name
+    const userName = sessionStorage.getItem('userName');
+    if (userName) {
+      document.getElementById('userNameDisplay').textContent = userName;
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    yesBtn.addEventListener("click", function () {
+      window.location.href = "page8.html";
+    });
+
+    noBtn.addEventListener("click", function () {
+      window.location.href = "page8.html";
+    });
+  </script>
+
+  <div class="tracking-indicator">● TRACKING</div>
+  <script src="ai-buddy.js"></script>
+</body>
+</html>
